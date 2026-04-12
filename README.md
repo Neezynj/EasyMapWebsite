@@ -1,5 +1,9 @@
 # 🌍 EasyMap : Visualisation Géospatiale Interactive
 
+## 🔗 Démo Interactive
+[![Aperçu de la carte](docs/screenshot.png)](https://neezynj.github.io/EasyMapWebsite/)
+*Cliquez sur l'image pour ouvrir la carte interactive*
+
 ## 📌 Présentation du projet
 Ce projet a été réalisé dans le cadre de ma formation en **BUT Science des Données (Parcours EMS)**. L'objectif est de fournir une interface interactive permettant de cartographier et d'analyser des points d'intérêt (POI) de manière dynamique.
 
