@@ -5,5 +5,3 @@ __pycache__/
 # IDE
 .vscode/
 
-# Sorties générées
-output/*.html
