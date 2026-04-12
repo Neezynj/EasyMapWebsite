@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6271f963dafda2ac8dc77031d4c10bf5 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/marslan390/BeautifyMarker/leaflet-beautify-marker-icon.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marslan390/BeautifyMarker/leaflet-beautify-marker-icon.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    
+                <style>
+                    #float_image_eadce35f8f7f65c5405131a05a506d41 {
+                        position: absolute;
+                        bottom: 75%;
+                        left: 85%;
+                          scale: 0.2;
+                        }
+                </style>
+            
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    top: 50px; left: 50px;
+    z-index: 9999;
+    background-color: white;
+    border: 2px solid grey;
+    border-radius: 3px;
+    padding: 10px;
+    font-size: 14px;
+">
+    <b>Légende des lieux</b><br>
+    <div style="margin-bottom:4px;">&nbsp;<i class="fa fa-home" style="width:14px;"></i><span> &nbsp; Logement</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-briefcase" style="width:14px;"></i><span> &nbsp; Travail</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-beer" style="width:14px;"></i><span> &nbsp; Bars</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-dumbbell" style="width:14px;"></i><span> &nbsp; Salle de sport</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-tree" style="width:14px;"></i><span> &nbsp; Parcs / lieux chill</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-shopping-cart" style="width:14px;"></i><span> &nbsp; Supermarchés / courses</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-user-friends" style="width:14px;"></i><span> &nbsp; Chez des amis</span></div>
+<div style="margin-bottom:4px;">&nbsp;<i class="fa fa-train" style="width:14px;"></i><span> &nbsp; Transports (gare, métro, etc.)</span></div>
+
+    <hr style="margin:4px 0;">
+    <small>Survole un point pour voir le nom,<br>clique dessus pour plus d'informations.</small>
+</div>
+    
+            <div class="folium-map" id="map_6271f963dafda2ac8dc77031d4c10bf5" ></div>
+        
+    
+            <img id="float_image_eadce35f8f7f65c5405131a05a506d41" alt="float_image"
+                 src="https://upload.wikimedia.org/wikipedia/commons/8/84/North_Pointer.svg"
+                 style="z-index: 999999">
+            </img>
+            
+</body>
+<script>
+    
+    
+            var map_6271f963dafda2ac8dc77031d4c10bf5 = L.map(
+                "map_6271f963dafda2ac8dc77031d4c10bf5",
+                {
+                    center: [48.8566, 2.3522],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+
+            
+
+        
+    
+            var tile_layer_762bf85a5d9136dd52416ee324cb8dfc = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_762bf85a5d9136dd52416ee324cb8dfc.addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var marker_3c62892e8656ce23da3bc28d6df2126f = L.marker(
+                [48.8702, 2.36],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_a3d9802ac86b5d0f95fd5d59ef618ff5 = new L.BeautifyIcon.icon(
+                {
+  "icon": "home",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "darkblue",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_3c62892e8656ce23da3bc28d6df2126f.setIcon(beautify_icon_a3d9802ac86b5d0f95fd5d59ef618ff5);
+        
+    
+        var popup_5f012202c34e132d6678ac97fb2d5457 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_711b85617bd433fb66f624fb0b731ffc = $(`<div id="html_711b85617bd433fb66f624fb0b731ffc" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8702,2.36,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Appartement - Paris 10e</b><br>Appartement principal dans le 10e arrondissement, proche du canal Saint-Martin.<br><i>Catégorie : Logement</i></div>`)[0];
+                popup_5f012202c34e132d6678ac97fb2d5457.setContent(html_711b85617bd433fb66f624fb0b731ffc);
+            
+        
+
+        marker_3c62892e8656ce23da3bc28d6df2126f.bindPopup(popup_5f012202c34e132d6678ac97fb2d5457)
+        ;
+
+        
+    
+    
+            marker_3c62892e8656ce23da3bc28d6df2126f.bindTooltip(
+                `<div>
+                     Appartement - Paris 10e
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3c62892e8656ce23da3bc28d6df2126f.setIcon(beautify_icon_a3d9802ac86b5d0f95fd5d59ef618ff5);
+            
+    
+            var marker_69a3864f5bd7c922b990c281bdbaddb1 = L.marker(
+                [48.8921, 2.2387],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_11368446530b579e21dd2e185b3bf791 = new L.BeautifyIcon.icon(
+                {
+  "icon": "briefcase",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "darkred",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_69a3864f5bd7c922b990c281bdbaddb1.setIcon(beautify_icon_11368446530b579e21dd2e185b3bf791);
+        
+    
+        var popup_6597332baf5d27b488e38b5a3b4e491f = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_03b75fed6442b2d50d1298288cb98004 = $(`<div id="html_03b75fed6442b2d50d1298288cb98004" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8921,2.2387,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Bureau - La Défense</b><br>Open space dans la tour Initiale, quartier d'affaires de La Défense.<br><i>Catégorie : Travail</i></div>`)[0];
+                popup_6597332baf5d27b488e38b5a3b4e491f.setContent(html_03b75fed6442b2d50d1298288cb98004);
+            
+        
+
+        marker_69a3864f5bd7c922b990c281bdbaddb1.bindPopup(popup_6597332baf5d27b488e38b5a3b4e491f)
+        ;
+
+        
+    
+    
+            marker_69a3864f5bd7c922b990c281bdbaddb1.bindTooltip(
+                `<div>
+                     Bureau - La Défense
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_69a3864f5bd7c922b990c281bdbaddb1.setIcon(beautify_icon_11368446530b579e21dd2e185b3bf791);
+            
+    
+            var marker_da4ad9adf6ca6f4474b7ff1da4acb07a = L.marker(
+                [48.8867, 2.3371],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_185c635a9fc8a9ea18dc4a99d73cbe1f = new L.BeautifyIcon.icon(
+                {
+  "icon": "beer",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "orange",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_da4ad9adf6ca6f4474b7ff1da4acb07a.setIcon(beautify_icon_185c635a9fc8a9ea18dc4a99d73cbe1f);
+        
+    
+        var popup_c7c74c634cd14095e4b0caf855ec68bb = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_66e3a2584ac3e3b4603fbb37c5cc4634 = $(`<div id="html_66e3a2584ac3e3b4603fbb37c5cc4634" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8867,2.3371,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Le Petit Zinc - Montmartre</b><br>Bar de quartier convivial au pied de la Butte Montmartre, afterwork du vendredi.<br><i>Catégorie : Bars</i></div>`)[0];
+                popup_c7c74c634cd14095e4b0caf855ec68bb.setContent(html_66e3a2584ac3e3b4603fbb37c5cc4634);
+            
+        
+
+        marker_da4ad9adf6ca6f4474b7ff1da4acb07a.bindPopup(popup_c7c74c634cd14095e4b0caf855ec68bb)
+        ;
+
+        
+    
+    
+            marker_da4ad9adf6ca6f4474b7ff1da4acb07a.bindTooltip(
+                `<div>
+                     Le Petit Zinc - Montmartre
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_da4ad9adf6ca6f4474b7ff1da4acb07a.setIcon(beautify_icon_185c635a9fc8a9ea18dc4a99d73cbe1f);
+            
+    
+            var marker_356f86aeeb53aa8a546d8c4814432608 = L.marker(
+                [48.8673, 2.3628],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_0c07b1b2533b221db3affeebdd069bf8 = new L.BeautifyIcon.icon(
+                {
+  "icon": "beer",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "orange",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_356f86aeeb53aa8a546d8c4814432608.setIcon(beautify_icon_0c07b1b2533b221db3affeebdd069bf8);
+        
+    
+        var popup_41211a944cd2937a9244aa73bf7a9ea0 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_27fc268bbc468abdd743e41fe263a772 = $(`<div id="html_27fc268bbc468abdd743e41fe263a772" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8673,2.3628,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>La Brasserie République</b><br>Grande brasserie place de la République, sortie du week-end avec les amis.<br><i>Catégorie : Bars</i></div>`)[0];
+                popup_41211a944cd2937a9244aa73bf7a9ea0.setContent(html_27fc268bbc468abdd743e41fe263a772);
+            
+        
+
+        marker_356f86aeeb53aa8a546d8c4814432608.bindPopup(popup_41211a944cd2937a9244aa73bf7a9ea0)
+        ;
+
+        
+    
+    
+            marker_356f86aeeb53aa8a546d8c4814432608.bindTooltip(
+                `<div>
+                     La Brasserie République
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_356f86aeeb53aa8a546d8c4814432608.setIcon(beautify_icon_0c07b1b2533b221db3affeebdd069bf8);
+            
+    
+            var marker_ce819708f4e722e2955abaa081ae8f24 = L.marker(
+                [48.8352, 2.2391],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_7d913780faf7b2325eb266874742f65c = new L.BeautifyIcon.icon(
+                {
+  "icon": "dumbbell",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "green",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_ce819708f4e722e2955abaa081ae8f24.setIcon(beautify_icon_7d913780faf7b2325eb266874742f65c);
+        
+    
+        var popup_2992ea5f6e19fe9399e760afe02ff4d9 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_19316f33343d13fba264117516b90b39 = $(`<div id="html_19316f33343d13fba264117516b90b39" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8352,2.2391,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Basic Fit - Boulogne-Billancourt</b><br>Salle de sport fréquentée trois fois par semaine après le travail.<br><i>Catégorie : Salle de sport</i></div>`)[0];
+                popup_2992ea5f6e19fe9399e760afe02ff4d9.setContent(html_19316f33343d13fba264117516b90b39);
+            
+        
+
+        marker_ce819708f4e722e2955abaa081ae8f24.bindPopup(popup_2992ea5f6e19fe9399e760afe02ff4d9)
+        ;
+
+        
+    
+    
+            marker_ce819708f4e722e2955abaa081ae8f24.bindTooltip(
+                `<div>
+                     Basic Fit - Boulogne-Billancourt
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce819708f4e722e2955abaa081ae8f24.setIcon(beautify_icon_7d913780faf7b2325eb266874742f65c);
+            
+    
+            var marker_3af0a60e1496be9987c351b859c98bd6 = L.marker(
+                [48.8344, 2.4373],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_c8d3f562581a536458d7b6ee03fdbbe6 = new L.BeautifyIcon.icon(
+                {
+  "icon": "tree",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "darkgreen",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_3af0a60e1496be9987c351b859c98bd6.setIcon(beautify_icon_c8d3f562581a536458d7b6ee03fdbbe6);
+        
+    
+        var popup_389c4cdb3aca9068908af84834ba5912 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_02e66c4f422ad9eb8d5468b68c5de627 = $(`<div id="html_02e66c4f422ad9eb8d5468b68c5de627" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8344,2.4373,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Bois de Vincennes</b><br>Grand parc à l'est de Paris, idéal pour courir et se ressourcer le dimanche.<br><i>Catégorie : Parcs / lieux chill</i></div>`)[0];
+                popup_389c4cdb3aca9068908af84834ba5912.setContent(html_02e66c4f422ad9eb8d5468b68c5de627);
+            
+        
+
+        marker_3af0a60e1496be9987c351b859c98bd6.bindPopup(popup_389c4cdb3aca9068908af84834ba5912)
+        ;
+
+        
+    
+    
+            marker_3af0a60e1496be9987c351b859c98bd6.bindTooltip(
+                `<div>
+                     Bois de Vincennes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3af0a60e1496be9987c351b859c98bd6.setIcon(beautify_icon_c8d3f562581a536458d7b6ee03fdbbe6);
+            
+    
+            var marker_a7fcfa4daeb7c0a5b6d3a87a4bffbde7 = L.marker(
+                [48.8412, 2.2114],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_56bb2bfe07218c2f921d05842f75586d = new L.BeautifyIcon.icon(
+                {
+  "icon": "tree",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "darkgreen",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_a7fcfa4daeb7c0a5b6d3a87a4bffbde7.setIcon(beautify_icon_56bb2bfe07218c2f921d05842f75586d);
+        
+    
+        var popup_55abb90ea9ba32dccaf4f66dc30866d6 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_bdfbac5d0d3359ef69f40002b8e41319 = $(`<div id="html_bdfbac5d0d3359ef69f40002b8e41319" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8412,2.2114,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Parc de Saint-Cloud</b><br>Parc national classé, balade tranquille avec vue sur la Seine.<br><i>Catégorie : Parcs / lieux chill</i></div>`)[0];
+                popup_55abb90ea9ba32dccaf4f66dc30866d6.setContent(html_bdfbac5d0d3359ef69f40002b8e41319);
+            
+        
+
+        marker_a7fcfa4daeb7c0a5b6d3a87a4bffbde7.bindPopup(popup_55abb90ea9ba32dccaf4f66dc30866d6)
+        ;
+
+        
+    
+    
+            marker_a7fcfa4daeb7c0a5b6d3a87a4bffbde7.bindTooltip(
+                `<div>
+                     Parc de Saint-Cloud
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a7fcfa4daeb7c0a5b6d3a87a4bffbde7.setIcon(beautify_icon_56bb2bfe07218c2f921d05842f75586d);
+            
+    
+            var marker_87dc741e7ceeb304e25c104ad489b1d8 = L.marker(
+                [48.9362, 2.3574],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_4bef391f65e68ef47614a75cdcd46f0c = new L.BeautifyIcon.icon(
+                {
+  "icon": "shopping-cart",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "purple",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_87dc741e7ceeb304e25c104ad489b1d8.setIcon(beautify_icon_4bef391f65e68ef47614a75cdcd46f0c);
+        
+    
+        var popup_53b81844b5fd4d8fa3361e6811d0aaa7 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_eef34f0a13810abb49746e38dc43daec = $(`<div id="html_eef34f0a13810abb49746e38dc43daec" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.9362,2.3574,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Carrefour - Saint-Denis</b><br>Hypermarché principal pour les courses hebdomadaires, grand parking gratuit.<br><i>Catégorie : Supermarchés / courses</i></div>`)[0];
+                popup_53b81844b5fd4d8fa3361e6811d0aaa7.setContent(html_eef34f0a13810abb49746e38dc43daec);
+            
+        
+
+        marker_87dc741e7ceeb304e25c104ad489b1d8.bindPopup(popup_53b81844b5fd4d8fa3361e6811d0aaa7)
+        ;
+
+        
+    
+    
+            marker_87dc741e7ceeb304e25c104ad489b1d8.bindTooltip(
+                `<div>
+                     Carrefour - Saint-Denis
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_87dc741e7ceeb304e25c104ad489b1d8.setIcon(beautify_icon_4bef391f65e68ef47614a75cdcd46f0c);
+            
+    
+            var marker_9372ee89262613440493c13561b98ba4 = L.marker(
+                [48.8638, 2.4431],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_56a6a51a43d1163490eaf92e44398dbb = new L.BeautifyIcon.icon(
+                {
+  "icon": "user-friends",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "brown",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_9372ee89262613440493c13561b98ba4.setIcon(beautify_icon_56a6a51a43d1163490eaf92e44398dbb);
+        
+    
+        var popup_5164ef688c80b6b82a29e89d5867fd66 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_017cdb01f8c9bc76225cc678ff486c3e = $(`<div id="html_017cdb01f8c9bc76225cc678ff486c3e" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8638,2.4431,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Chez Alex - Montreuil</b><br>Appartement d'Alex, meilleur ami, apéros et soirées jeux de société.<br><i>Catégorie : Chez des amis</i></div>`)[0];
+                popup_5164ef688c80b6b82a29e89d5867fd66.setContent(html_017cdb01f8c9bc76225cc678ff486c3e);
+            
+        
+
+        marker_9372ee89262613440493c13561b98ba4.bindPopup(popup_5164ef688c80b6b82a29e89d5867fd66)
+        ;
+
+        
+    
+    
+            marker_9372ee89262613440493c13561b98ba4.bindTooltip(
+                `<div>
+                     Chez Alex - Montreuil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9372ee89262613440493c13561b98ba4.setIcon(beautify_icon_56a6a51a43d1163490eaf92e44398dbb);
+            
+    
+            var marker_f418d572509b45fb083e2ff6524a7b1f = L.marker(
+                [48.8809, 2.3553],
+                {
+}
+            ).addTo(map_6271f963dafda2ac8dc77031d4c10bf5);
+        
+    
+            var beautify_icon_14c908bad6819d6388f5ea380eae1b81 = new L.BeautifyIcon.icon(
+                {
+  "icon": "train",
+  "iconShape": "marker",
+  "borderWidth": 3,
+  "borderColor": "white",
+  "textColor": "white",
+  "backgroundColor": "black",
+  "innerIconStyle": "",
+  "spin": false,
+  "isAlphaNumericIcon": false,
+}
+            )
+            marker_f418d572509b45fb083e2ff6524a7b1f.setIcon(beautify_icon_14c908bad6819d6388f5ea380eae1b81);
+        
+    
+        var popup_f6f636e4b159de72b9a37e29de0e5518 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_119e282f2b7e1b2da0db51bde4c5b4bb = $(`<div id="html_119e282f2b7e1b2da0db51bde4c5b4bb" style="width: 100.0%; height: 100.0%;"><img src="https://maps.wikimedia.org/img/osm-intl,16,48.8809,2.3553,290x160.png" width="290" style="border-radius:5px;display:block;margin-bottom:7px;" onerror="this.style.display='none'"><b>Gare du Nord</b><br>Hub majeur : RER B, Eurostar, Thalys — point de départ de la plupart des voyages.<br><i>Catégorie : Transports (gare, métro, etc.)</i></div>`)[0];
+                popup_f6f636e4b159de72b9a37e29de0e5518.setContent(html_119e282f2b7e1b2da0db51bde4c5b4bb);
+            
+        
+
+        marker_f418d572509b45fb083e2ff6524a7b1f.bindPopup(popup_f6f636e4b159de72b9a37e29de0e5518)
+        ;
+
+        
+    
+    
+            marker_f418d572509b45fb083e2ff6524a7b1f.bindTooltip(
+                `<div>
+                     Gare du Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f418d572509b45fb083e2ff6524a7b1f.setIcon(beautify_icon_14c908bad6819d6388f5ea380eae1b81);
+            
+    
+            var tile_layer_41487821ba2269aa0ce528576e62ad24 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_2370d1d76909c909fdb4d3c242ba9ca6 = new L.Control.MiniMap(
+                tile_layer_41487821ba2269aa0ce528576e62ad24,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -7,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_6271f963dafda2ac8dc77031d4c10bf5.addControl(mini_map_2370d1d76909c909fdb4d3c242ba9ca6);
+        
+</script>
+</html>
