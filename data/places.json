@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Appartement - Paris 10e",
+    "lat": 48.8702,
+    "lon": 2.3600,
+    "type": "home",
+    "description": "Appartement principal dans le 10e arrondissement, proche du canal Saint-Martin."
+  },
+  {
+    "name": "Bureau - La Défense",
+    "lat": 48.8921,
+    "lon": 2.2387,
+    "type": "work",
+    "description": "Open space dans la tour Initiale, quartier d'affaires de La Défense."
+  },
+  {
+    "name": "Le Petit Zinc - Montmartre",
+    "lat": 48.8867,
+    "lon": 2.3371,
+    "type": "bar",
+    "description": "Bar de quartier convivial au pied de la Butte Montmartre, afterwork du vendredi."
+  },
+  {
+    "name": "La Brasserie République",
+    "lat": 48.8673,
+    "lon": 2.3628,
+    "type": "bar",
+    "description": "Grande brasserie place de la République, sortie du week-end avec les amis."
+  },
+  {
+    "name": "Basic Fit - Boulogne-Billancourt",
+    "lat": 48.8352,
+    "lon": 2.2391,
+    "type": "gym",
+    "description": "Salle de sport fréquentée trois fois par semaine après le travail."
+  },
+  {
+    "name": "Bois de Vincennes",
+    "lat": 48.8344,
+    "lon": 2.4373,
+    "type": "park",
+    "description": "Grand parc à l'est de Paris, idéal pour courir et se ressourcer le dimanche."
+  },
+  {
+    "name": "Parc de Saint-Cloud",
+    "lat": 48.8412,
+    "lon": 2.2114,
+    "type": "park",
+    "description": "Parc national classé, balade tranquille avec vue sur la Seine."
+  },
+  {
+    "name": "Carrefour - Saint-Denis",
+    "lat": 48.9362,
+    "lon": 2.3574,
+    "type": "shop",
+    "description": "Hypermarché principal pour les courses hebdomadaires, grand parking gratuit."
+  },
+  {
+    "name": "Chez Alex - Montreuil",
+    "lat": 48.8638,
+    "lon": 2.4431,
+    "type": "friend",
+    "description": "Appartement d'Alex, meilleur ami, apéros et soirées jeux de société."
+  },
+  {
+    "name": "Gare du Nord",
+    "lat": 48.8809,
+    "lon": 2.3553,
+    "type": "transport",
+    "description": "Hub majeur : RER B, Eurostar, Thalys — point de départ de la plupart des voyages."
+  }
+]

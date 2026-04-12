@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+
+# Sorties générées
+output/*.html
